@@ -1,0 +1,890 @@
+{
+	"info": {
+		"_postman_id": "6faa4d3a-9a29-4ec6-8d3a-ee4cd51a3645",
+		"name": "Positive Flow addresses- create-retrieve-delete-address",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48107547",
+		"_collection_link": "https://tatsiana-martynova-6112772.postman.co/workspace/Tana's-Workspace~dc5597ee-f3ba-4719-8df4-5d5446f8c851/collection/48107547-6faa4d3a-9a29-4ec6-8d3a-ee4cd51a3645?action=share&source=collection_link&creator=48107547"
+	},
+	"item": [
+		{
+			"name": "addresses-create-new-address 1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Generate a random valid 5-digit US ZIP code\r",
+							"function getRandomZip() {\r",
+							"    return Math.floor(10000 + Math.random() * 90000).toString(); // 10000-99999\r",
+							"}\r",
+							"\r",
+							"pm.environment.set(\"shortZip\", getRandomZip());\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{username}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"CA\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/addresses",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"addresses"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "addresses-create-new-address 1",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"CA\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Tue, 02 Sep 2025 13:02:40 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "gzip"
+						},
+						{
+							"key": "access-control-allow-credentials",
+							"value": "true"
+						},
+						{
+							"key": "access-control-expose-headers",
+							"value": "WWW-Authenticate,Server-Authorization"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache"
+						},
+						{
+							"key": "vary",
+							"value": "origin"
+						},
+						{
+							"key": "x-rate-limit-limit",
+							"value": "150"
+						},
+						{
+							"key": "x-rate-limit-remaining",
+							"value": "149"
+						},
+						{
+							"key": "x-rate-limit-reset",
+							"value": "1756818165"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=15552000"
+						},
+						{
+							"key": "expect-ct",
+							"value": "max-age=86400, enforce"
+						},
+						{
+							"key": "referrer-policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "x-content-type-options",
+							"value": "nosniff"
+						},
+						{
+							"key": "x-frame-options",
+							"value": "SAMEORIGIN"
+						},
+						{
+							"key": "x-xss-protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "978d33faec6abc16-VNO"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"adr_a3f336a114804c16\",\n    \"description\": null,\n    \"name\": \"ARTHUR CORMIER\",\n    \"company\": null,\n    \"phone\": null,\n    \"email\": \"Helena_Graham29@gmail.com\",\n    \"address_line1\": \"015 JASKOLSKI HOLLOW\",\n    \"address_line2\": null,\n    \"address_city\": \"REINGERBURGH\",\n    \"address_state\": \"CA\",\n    \"address_zip\": \"84728\",\n    \"address_country\": \"UNITED STATES\",\n    \"metadata\": {},\n    \"date_created\": \"2025-09-02T13:02:40.133Z\",\n    \"date_modified\": \"2025-09-02T13:02:40.133Z\",\n    \"object\": \"address\"\n}"
+				}
+			]
+		},
+		{
+			"name": "create a new address 2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Список всех кодов штатов США\r",
+							"const states = [\r",
+							"  \"AL\",\"AK\",\"AZ\",\"AR\",\"CA\",\"CO\",\"CT\",\"DE\",\"FL\",\"GA\",\r",
+							"  \"HI\",\"ID\",\"IL\",\"IN\",\"IA\",\"KS\",\"KY\",\"LA\",\"ME\",\"MD\",\r",
+							"  \"MA\",\"MI\",\"MN\",\"MS\",\"MO\",\"MT\",\"NE\",\"NV\",\"NH\",\"NJ\",\r",
+							"  \"NM\",\"NY\",\"NC\",\"ND\",\"OH\",\"OK\",\"OR\",\"PA\",\"RI\",\"SC\",\r",
+							"  \"SD\",\"TN\",\"TX\",\"UT\",\"VT\",\"VA\",\"WA\",\"WV\",\"WI\",\"WY\"\r",
+							"];\r",
+							"\r",
+							"// Выбираем случайный штат\r",
+							"const randomState = states[Math.floor(Math.random() * states.length)];\r",
+							"\r",
+							"// Сохраняем в переменную окружения\r",
+							"pm.environment.set(\"state\", randomState);\r",
+							"\r",
+							"// Генерация ZIP (5 цифр)\r",
+							"function getRandomZip() {\r",
+							"    return Math.floor(10000 + Math.random() * 90000).toString();\r",
+							"}\r",
+							"pm.environment.set(\"shortZip\", getRandomZip());\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{username}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"{{state}}\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/addresses",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"addresses"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "create a new address 2",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"{{state}}\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Tue, 02 Sep 2025 13:57:19 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "gzip"
+						},
+						{
+							"key": "access-control-allow-credentials",
+							"value": "true"
+						},
+						{
+							"key": "access-control-expose-headers",
+							"value": "WWW-Authenticate,Server-Authorization"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache"
+						},
+						{
+							"key": "vary",
+							"value": "origin"
+						},
+						{
+							"key": "x-rate-limit-limit",
+							"value": "150"
+						},
+						{
+							"key": "x-rate-limit-remaining",
+							"value": "149"
+						},
+						{
+							"key": "x-rate-limit-reset",
+							"value": "1756821444"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=15552000"
+						},
+						{
+							"key": "expect-ct",
+							"value": "max-age=86400, enforce"
+						},
+						{
+							"key": "referrer-policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "x-content-type-options",
+							"value": "nosniff"
+						},
+						{
+							"key": "x-frame-options",
+							"value": "SAMEORIGIN"
+						},
+						{
+							"key": "x-xss-protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "978d8409c92fc032-VNO"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"adr_3c085101f58627b4\",\n    \"description\": null,\n    \"name\": \"ERVIN STEUBER\",\n    \"company\": null,\n    \"phone\": null,\n    \"email\": \"Leila.Durgan22@yahoo.com\",\n    \"address_line1\": \"9521 MAXIMILLIAN MOUNTAIN\",\n    \"address_line2\": null,\n    \"address_city\": \"ALIAVILLE\",\n    \"address_state\": \"CT\",\n    \"address_zip\": \"10206\",\n    \"address_country\": \"UNITED STATES\",\n    \"metadata\": {},\n    \"date_created\": \"2025-09-02T13:57:19.687Z\",\n    \"date_modified\": \"2025-09-02T13:57:19.687Z\",\n    \"object\": \"address\"\n}"
+				}
+			]
+		},
+		{
+			"name": "addresses-retrieve-address",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{username}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"{{state}}\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/addresses/{{addressId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"addresses",
+						"{{addressId}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "retrieve address",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"{{state}}\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses/{{addressId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								"{{addressId}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Tue, 02 Sep 2025 14:16:50 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "gzip"
+						},
+						{
+							"key": "access-control-allow-credentials",
+							"value": "true"
+						},
+						{
+							"key": "access-control-expose-headers",
+							"value": "WWW-Authenticate,Server-Authorization"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache"
+						},
+						{
+							"key": "vary",
+							"value": "origin"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=15552000"
+						},
+						{
+							"key": "expect-ct",
+							"value": "max-age=86400, enforce"
+						},
+						{
+							"key": "referrer-policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "x-content-type-options",
+							"value": "nosniff"
+						},
+						{
+							"key": "x-frame-options",
+							"value": "SAMEORIGIN"
+						},
+						{
+							"key": "x-xss-protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "978da0a0ef48f4b6-VNO"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"adr_3c085101f58627b4\",\n    \"description\": null,\n    \"name\": \"ERVIN STEUBER\",\n    \"company\": null,\n    \"phone\": null,\n    \"email\": \"Leila.Durgan22@yahoo.com\",\n    \"address_line1\": \"9521 MAXIMILLIAN MOUNTAIN\",\n    \"address_line2\": null,\n    \"address_city\": \"ALIAVILLE\",\n    \"address_state\": \"CT\",\n    \"address_zip\": \"10206\",\n    \"address_country\": \"UNITED STATES\",\n    \"metadata\": {},\n    \"date_created\": \"2025-09-02T13:57:19.687Z\",\n    \"date_modified\": \"2025-09-02T13:57:19.687Z\",\n    \"object\": \"address\"\n}"
+				}
+			]
+		},
+		{
+			"name": "{{baseUrl}}/addresses/{{addressId}}",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{username}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"{{state}}\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/addresses/{{addressId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"addresses",
+						"{{addressId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "addresses-delete-address",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{username}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"CA\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/addresses/adr_3c085101f58627b4",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"addresses",
+						"adr_3c085101f58627b4"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "addresses-delete-addresses",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"CA\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses/adr_3c085101f58627b4",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								"adr_3c085101f58627b4"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 03 Sep 2025 06:27:44 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "gzip"
+						},
+						{
+							"key": "access-control-allow-credentials",
+							"value": "true"
+						},
+						{
+							"key": "access-control-expose-headers",
+							"value": "WWW-Authenticate,Server-Authorization"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache"
+						},
+						{
+							"key": "vary",
+							"value": "origin"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=15552000"
+						},
+						{
+							"key": "expect-ct",
+							"value": "max-age=86400, enforce"
+						},
+						{
+							"key": "referrer-policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "x-content-type-options",
+							"value": "nosniff"
+						},
+						{
+							"key": "x-frame-options",
+							"value": "SAMEORIGIN"
+						},
+						{
+							"key": "x-xss-protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "97932ed8fca0ce1a-VNO"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"adr_3c085101f58627b4\",\n    \"deleted\": true\n}"
+				}
+			]
+		},
+		{
+			"name": "addresses-retrieve-addresses-list",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{username}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"{{state}}\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/addresses?limit=19",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"addresses"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "19"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "retrieve addresses list",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"{{$randomFullName}}\",\r\n  \"email\": \"{{$randomEmail}}\",\r\n  \"address_line1\": \"{{$randomStreetAddress}}\",\r\n  \"address_city\": \"{{$randomCity}}\",\r\n  \"address_state\": \"{{state}}\",\r\n  \"address_zip\": \"{{shortZip}}\",\r\n  \"address_country\": \"US\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 03 Sep 2025 06:34:05 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "gzip"
+						},
+						{
+							"key": "access-control-allow-credentials",
+							"value": "true"
+						},
+						{
+							"key": "access-control-expose-headers",
+							"value": "WWW-Authenticate,Server-Authorization"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache"
+						},
+						{
+							"key": "vary",
+							"value": "origin"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=15552000"
+						},
+						{
+							"key": "expect-ct",
+							"value": "max-age=86400, enforce"
+						},
+						{
+							"key": "referrer-policy",
+							"value": "same-origin"
+						},
+						{
+							"key": "x-content-type-options",
+							"value": "nosniff"
+						},
+						{
+							"key": "x-frame-options",
+							"value": "SAMEORIGIN"
+						},
+						{
+							"key": "x-xss-protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "97933825ba41bc19-VNO"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": [\n        {\n            \"id\": \"adr_a3f336a114804c16\",\n            \"description\": null,\n            \"name\": \"ARTHUR CORMIER\",\n            \"company\": null,\n            \"phone\": null,\n            \"email\": \"Helena_Graham29@gmail.com\",\n            \"address_line1\": \"015 JASKOLSKI HOLLOW\",\n            \"address_line2\": null,\n            \"address_city\": \"REINGERBURGH\",\n            \"address_state\": \"CA\",\n            \"address_zip\": \"84728\",\n            \"address_country\": \"UNITED STATES\",\n            \"metadata\": {},\n            \"date_created\": \"2025-09-02T13:02:40.133Z\",\n            \"date_modified\": \"2025-09-02T13:02:40.133Z\",\n            \"object\": \"address\"\n        }\n    ],\n    \"object\": \"list\",\n    \"next_url\": null,\n    \"previous_url\": null,\n    \"count\": 1\n}"
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "{{username}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "shortZip",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "addressId",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
